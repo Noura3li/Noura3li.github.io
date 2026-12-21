@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نورة العجمي | Noura Alajmi — Data &amp; Business Analyst</title>
+  <style>
+    :root {
+      --bg: #050b16;
+      --bg-glow: radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.14), transparent 40%),
+                 radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.12), transparent 38%),
+                 radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.08), transparent 42%);
+      --surface: rgba(13, 25, 46, 0.86);
+      --surface-2: rgba(21, 38, 68, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --gold: #f5c451;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 11, 22, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      color: #04101d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.3);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+      border-color: transparent;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(34, 211, 238, 0.25);
+    }
+    .btn-ghost { background: rgba(255, 255, 255, 0.03); }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+    }
+
+    .profile-hero {
+      background: linear-gradient(135deg, rgba(13, 27, 48, 0.95), rgba(20, 34, 62, 0.9));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .profile-hero { grid-template-columns: 1fr; padding: 24px; }
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .profile-tagline {
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      font-size: 1.04rem;
+      margin-bottom: 12px;
+    }
+    .profile-bio {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-tile {
+      background: rgba(5, 11, 22, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .stat-num {
+      font-size: 1.32rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .stat-num.accent { color: var(--accent); }
+    .stat-num.gold { color: var(--gold); }
+    .stat-num.green { color: var(--green); }
+    .stat-num.purple { color: var(--purple); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .block-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .block-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    h2 { font-size: 1.32rem; color: #fff; font-weight: 800; }
+    .sub-lead { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { color: #fff; border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .page-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.42);
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #071225;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-fallback {
+      display: none;
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+    .thumb-wrap.missing img { display: none; }
+    .thumb-wrap.missing .thumb-fallback { display: block; }
+    .badge {
+      position: absolute;
+      top: 9px;
+      inset-inline-start: 9px;
+      background: rgba(5, 11, 22, 0.88);
+      color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .zoom-chip {
+      position: absolute;
+      bottom: 9px;
+      inset-inline-end: 9px;
+      background: rgba(5, 11, 22, 0.82);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+    }
+    .page-body { padding: 11px 13px; }
+    .page-cat { font-size: 0.72rem; color: var(--purple); font-weight: 700; margin-bottom: 2px; }
+    .page-title { font-size: 0.92rem; color: #fff; font-weight: 700; }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding-inline-start: 22px;
+      border-inline-start: 2px solid rgba(34, 211, 238, 0.25);
+    }
+    .tl-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .tl-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .tl-dot {
+      position: absolute;
+      top: 26px;
+      inset-inline-start: -29px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--bg);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .date-pill {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    h3 { font-size: 1.04rem; color: #fff; font-weight: 800; }
+    .role-sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 10px; }
+    ul.clean { padding-inline-start: 18px; color: #cbd5e1; font-size: 0.92rem; }
+    ul.clean li { margin-bottom: 6px; }
+
+    .bento-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .glass-card:hover { border-color: rgba(167, 139, 250, 0.42); transform: translateY(-2px); }
+    .tech-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .chip {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .chip.accent {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.26);
+      color: var(--accent);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .cert-card {
+      background: linear-gradient(160deg, rgba(13, 25, 46, 0.92), rgba(18, 34, 62, 0.78));
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cert-issuer { font-size: 0.75rem; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; }
+    .cert-name { font-size: 0.94rem; font-weight: 700; color: #fff; }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3, 7, 15, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1280px, 95vw);
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #071225;
+      box-shadow: var(--shadow);
+    }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: min(1280px, 95vw);
+      flex-wrap: wrap;
+    }
+    #lbCaption { color: #fff; font-weight: 700; font-size: 0.96rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media print {
+      header, .filter-bar, .lightbox, .cta-row, .zoom-chip { display: none !important; }
+      body { background: #fff; color: #0f172a; }
+      .profile-hero, .tl-card, .glass-card, .cert-card, .page-card, .stat-tile {
+        background: #fff;
+        border-color: #cbd5e1;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      h1, h2, h3, .page-title, .cert-name, .stat-num { color: #0f172a; }
+      .profile-tagline { color: #0284c7; -webkit-text-fill-color: #0284c7; }
+      .sub-lead, .profile-bio, .role-sub, ul.clean, .stat-label { color: #334155; }
+    }
+    .aura-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-bottom:18px; }
+    .aura-fact { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
+    .aura-fact b { display:block; color:var(--accent); font-size:0.92rem; margin-bottom:4px; }
+    .aura-fact span { color:#cbd5e1; font-size:0.86rem; line-height:1.6; }
+    .aura-video { margin-bottom:18px; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#071225; }
+    .aura-video video { width:100%; display:block; max-height:520px; }
+    .aura-video .cap { padding:10px 14px; color:var(--muted); font-size:0.84rem; }
+    .proj-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; }
+    .proj-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+    .proj-card:hover,.proj-card:focus-visible { transform:translateY(-4px); border-color:var(--border-strong); box-shadow:0 16px 36px rgba(2,6,23,.5); outline:none; }
+    .proj-cover { position:relative; aspect-ratio:16/9; background:#071225; overflow:hidden; }
+    .proj-cover img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
+    .proj-card:hover .proj-cover img { transform:scale(1.04); }
+    .proj-cover.fit-contain { background:#fff; }
+    .proj-cover.fit-contain img { object-fit:contain; padding:6px; }
+    .proj-body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .proj-cat { color:var(--accent); font-size:.74rem; font-weight:800; letter-spacing:.04em; }
+    .proj-name { color:#fff; font-size:1.06rem; font-weight:800; line-height:1.4; }
+    .proj-meta { color:var(--gold); font-size:.82rem; font-weight:700; }
+    .proj-desc { color:#cbd5e1; font-size:.88rem; line-height:1.65; }
+    .proj-body .tech-row { margin-top:auto; padding-top:6px; }
+    .proj-cta { color:var(--accent-2); font-size:.86rem; font-weight:800; padding-top:4px; }
+    .proj-modal { display:none; position:fixed; inset:0; z-index:5000; background:rgba(3,7,15,.88); backdrop-filter:blur(6px); overflow-y:auto; padding:28px 14px; }
+    .proj-modal.open { display:block; }
+    .proj-dialog { position:relative; max-width:1120px; margin:0 auto; background:var(--bg); background-image:var(--bg-glow); border:1px solid var(--border-strong); border-radius:22px; padding:30px 26px 26px; box-shadow:var(--shadow); }
+    .proj-close { position:absolute; top:14px; inset-inline-end:14px; width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:rgba(13,25,46,.95); color:#fff; font-size:1rem; cursor:pointer; z-index:2; }
+    .proj-close:hover { border-color:var(--border-strong); color:var(--accent); }
+    .proj-dialog .block-head { padding-inline-end:46px; }
+    body.modal-open { overflow:hidden; }
+    .profile-hero { --hp: 34px; }
+    @media (max-width: 820px) { .profile-hero { --hp: 24px; } }
+    .hero-cover { margin: calc(-1 * var(--hp)) calc(-1 * var(--hp)) 0; border-radius: 24px 24px 0 0; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .hero-cover img { width: 100%; display: block; }
+    .hero-avatar { width: 108px; height: 108px; border-radius: 50%; border: 4px solid #0a1124; box-shadow: 0 10px 28px rgba(2,6,23,.55); margin-top: -72px; margin-bottom: 14px; position: relative; display: block; }
+    .brand-avatar { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-strong); display: block; }
+    .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    @media (max-width: 720px) { .proj-grid { grid-template-columns: 1fr !important; } .hero-avatar { width: 88px; height: 88px; margin-top: -58px; } }
+    /* ---- Unified theme: banner palette (navy + cyan / indigo / pink glow) ---- */
+    :root {
+      --bg: #060b18;
+      --bg-glow: radial-gradient(circle at 88% 4%, rgba(14, 116, 144, 0.34), transparent 42%),
+                 radial-gradient(circle at 6% 92%, rgba(79, 70, 229, 0.26), transparent 44%),
+                 radial-gradient(circle at 96% 96%, rgba(159, 18, 57, 0.16), transparent 40%);
+      --surface: rgba(11, 20, 44, 0.84);
+      --surface-2: rgba(19, 33, 66, 0.86);
+      --border: rgba(139, 140, 255, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.45);
+      --accent-2: #8b8cff;
+      --pink: #fb7185;
+    }
+    header { background: rgba(6, 11, 24, 0.86); }
+    .profile-hero { background: linear-gradient(160deg, rgba(10, 18, 40, 0.96), rgba(14, 24, 52, 0.92)); border-color: rgba(139, 140, 255, 0.28); }
+    .profile-hero h1, .profile-hero .profile-tagline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .profile-hero .pill-badge { margin-top: 2px; }
+    .btn-primary { background: linear-gradient(135deg, #22d3ee, #8b8cff); box-shadow: 0 10px 26px rgba(99, 102, 241, 0.32); }
+    .block-icon { background: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(167, 139, 250, 0.26)); border-color: rgba(139, 140, 255, 0.45); color: #fff; }
+    .block-title-wrap h2 { background: linear-gradient(90deg, #ffffff 30%, #c4b5fd 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .pill-badge { background: linear-gradient(90deg, rgba(34, 211, 238, 0.12), rgba(167, 139, 250, 0.12)); border-color: rgba(139, 140, 255, 0.34); }
+    .date-pill { background: rgba(139, 140, 255, 0.14); border-color: rgba(139, 140, 255, 0.32); color: #c7d2fe; }
+    .filter-btn.active { background: linear-gradient(135deg, #22d3ee, #8b8cff); color: #04101d; border-color: transparent; font-weight: 800; }
+    .proj-card { position: relative; }
+    .proj-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; z-index: 2; background: linear-gradient(90deg, #22d3ee, #8b8cff, #fb7185); opacity: 0; transition: opacity .2s ease; }
+    .proj-card:hover::before, .proj-card:focus-visible::before { opacity: 1; }
+    .cert-card, .tl-card, .glass-card, .aura-fact { border-color: rgba(139, 140, 255, 0.16); }
+    .tl-card:hover, .glass-card:hover, .cert-card:hover { border-color: rgba(34, 211, 238, 0.4); }
+    .chip.accent { border-color: rgba(139, 140, 255, 0.4); background: rgba(139, 140, 255, 0.12); color: #c7d2fe; }
+    .proj-meta { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img class="brand-avatar" src="images/linkedin-profile.png" alt="NA" />
+        <span data-ar="نورة العجمي" data-en="Noura Alajmi">نورة العجمي</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#intro" data-ar="نبذة عني" data-en="About">نبذة عني</a>
+        <a href="#projects-showcase" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+        <a href="#experience" data-ar="الخبرات" data-en="Experience">الخبرات</a>
+        <a href="#education" data-ar="التعليم" data-en="Education">التعليم</a>
+        <a href="#projects" data-ar="المعسكرات" data-en="Bootcamps">المعسكرات</a>
+        <a href="#credentials" data-ar="الشهادات" data-en="Credentials">الشهادات</a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()" data-ar="طباعة / PDF" data-en="Print / PDF">طباعة / PDF</button>
+        <button id="langToggle" class="btn" type="button">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. About Me (First at Top) -->
+    <section id="intro">
+      <div class="profile-hero">
+        <div class="hero-cover"><img src="images/linkedin-banner.png" alt="Noura Alajmi — Data &amp; Business Analyst" /></div>
+        <div>
+          <img class="hero-avatar" src="images/linkedin-profile.png" alt="Noura Alajmi" />
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            <span data-ar="متاحة لفرص تحليل البيانات والأعمال في السعودية" data-en="Open to Data &amp; Business Analyst Roles in KSA">متاحة لفرص تحليل البيانات والأعمال في السعودية</span>
+          </div>
+          <h1 data-ar="نورة العجمي" data-en="Noura Alajmi">نورة العجمي</h1>
+          <div class="profile-tagline"
+               data-ar="محللة بيانات وأعمال • Power BI • Python • SQL • حوكمة وتقارير تنفيذية"
+               data-en="Data &amp; Business Analyst • Power BI • Python • SQL • Executive Reporting">
+            محللة بيانات وأعمال • Power BI • Python • SQL • حوكمة وتقارير تنفيذية
+          </div>
+          <p class="profile-bio"
+             data-ar="أحوّل البيانات التشغيلية المعقدة إلى لوحات قرار واضحة وقابلة للتنفيذ. أجمع بين خلفية أكاديمية قوية في علوم الحاسب وخبرة عملية في تحليل البيانات وأتمتة التقارير وفهم احتياجات أصحاب المصلحة."
+             data-en="I turn complex operational datasets into clear, decision-ready dashboards. Combining a strong Computer Science foundation with hands-on analytics, reporting automation, and structured business analysis.">
+            أحوّل البيانات التشغيلية المعقدة إلى لوحات قرار واضحة وقابلة للتنفيذ. أجمع بين خلفية أكاديمية قوية في علوم الحاسب وخبرة عملية في تحليل البيانات وأتمتة التقارير وفهم احتياجات أصحاب المصلحة.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects-showcase" data-ar="استعرض المشاريع ↓" data-en="View Projects ↓">استعرض المشاريع ↓</a>
+            <a class="btn" href="mailto:n3liajmi@gmail.com" data-ar="تواصل عبر البريد" data-en="Email Me">تواصل عبر البريد</a>
+            <a class="btn" href="https://linkedin.com/in/noura3li" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Projects showcase -->
+    <section id="projects-showcase">
+      <div class="block-head">
+        <div class="block-title-wrap">
+          <span class="block-icon">01</span>
+          <h2 data-ar="المشاريع" data-en="Projects">المشاريع</h2>
+        </div>
+      </div>
+      <p class="sub-lead" style="margin-bottom:16px;" data-ar="اضغط على أي مشروع لعرض تفاصيله وصوره." data-en="Click any project to see its details and images.">اضغط على أي مشروع لعرض تفاصيله وصوره.</p>
+      <div class="proj-grid">
+        <article class="proj-card" data-open="modal-powerbi" role="button" tabindex="0">
+          <div class="proj-cover "><img src="images/01_dashboard_executive_overview.png" alt="" loading="lazy" /><span class="badge">01</span></div>
+          <div class="proj-body">
+            <div class="proj-cat" data-ar="تحليل بيانات وأعمال" data-en="Data &amp; Business Analysis">تحليل بيانات وأعمال</div>
+            <h3 class="proj-name" data-ar="Procurement Governance Command Center" data-en="Procurement Governance Command Center">Procurement Governance Command Center</h3>
+            <div class="proj-meta" data-ar="مشروع شخصي • بيانات Kaggle • 14 صفحة" data-en="Personal project • Kaggle data • 14 pages">مشروع شخصي • بيانات Kaggle • 14 صفحة</div>
+            <p class="proj-desc" data-ar="لوحات تنفيذية وتحليل أعمال وتحليل نظم لحوكمة المشتريات، بنيتها بنفسي على بيانات Kaggle عدّلتها وأثريتها." data-en="Executive dashboards plus business and system analysis for procurement governance, built by me on a Kaggle dataset I modified and enriched.">لوحات تنفيذية وتحليل أعمال وتحليل نظم لحوكمة المشتريات، بنيتها بنفسي على بيانات Kaggle عدّلتها وأثريتها.</p>
+            <div class="tech-row"><span class="chip accent">Power BI</span><span class="chip accent">DAX</span><span class="chip">Python</span><span class="chip">BA / SA</span></div>
+            <div class="proj-cta" data-ar="عرض التفاصيل والصور ←" data-en="View details &amp; images →">عرض التفاصيل والصور ←</div>
+          </div>
+        </article>
+        <article class="proj-card" data-open="modal-aramco" role="button" tabindex="0">
+          <div class="proj-cover fit-contain"><img src="images/aramco_03_radar_sample_plot.png" alt="" loading="lazy" /><span class="badge">02</span></div>
+          <div class="proj-body">
+            <div class="proj-cat" data-ar="تدريب تعاوني" data-en="Co-op Project">تدريب تعاوني</div>
+            <h3 class="proj-name" data-ar="تطبيق Oil Interpreter — أرامكو السعودية" data-en="Oil Interpreter — Saudi Aramco">تطبيق Oil Interpreter — أرامكو السعودية</h3>
+            <div class="proj-meta" data-ar="EXPEC ARC • 2022" data-en="EXPEC ARC • 2022">EXPEC ARC • 2022</div>
+            <p class="proj-desc" data-ar="تطبيق Python لتحليل عينات مختبر الجيوكيمياء: قراءة التقارير وحساب النسب والرسوم الرادارية وتحليل التشابه." data-en="A Python app for geochemistry lab analysis: report loading, ratio calculations, radar plots and similarity analysis.">تطبيق Python لتحليل عينات مختبر الجيوكيمياء: قراءة التقارير وحساب النسب والرسوم الرادارية وتحليل التشابه.</p>
+            <div class="tech-row"><span class="chip accent">Python</span><span class="chip accent">PySide</span><span class="chip">SciPy</span><span class="chip">pandas</span></div>
+            <div class="proj-cta" data-ar="عرض التفاصيل والصور ←" data-en="View details &amp; images →">عرض التفاصيل والصور ←</div>
+          </div>
+        </article>
+        <article class="proj-card" data-open="modal-grad" role="button" tabindex="0">
+          <div class="proj-cover fit-contain"><img src="images/grad_06_distance_and_cumulative.png" alt="" loading="lazy" /><span class="badge">03</span></div>
+          <div class="proj-body">
+            <div class="proj-cat" data-ar="مشروع التخرج" data-en="Graduation Project">مشروع التخرج</div>
+            <h3 class="proj-name" data-ar="نظام رصد وتتبع الإبل" data-en="Camel Detection &amp; Monitoring System">نظام رصد وتتبع الإبل</h3>
+            <div class="proj-meta" data-ar="جامعة الملك فيصل • يونيو 2023" data-en="King Faisal University • June 2023">جامعة الملك فيصل • يونيو 2023</div>
+            <p class="proj-desc" data-ar="نظام يحلل حركة الإبل (المسافة والسرعة والاتجاه) وينبّه عند الاقتراب من الطرق، مع لوحة ويب للمالك." data-en="A system that analyzes camel movement (distance, speed, direction), flags danger near roads, and gives owners a web dashboard.">نظام يحلل حركة الإبل (المسافة والسرعة والاتجاه) وينبّه عند الاقتراب من الطرق، مع لوحة ويب للمالك.</p>
+            <div class="tech-row"><span class="chip accent">Python</span><span class="chip accent">MySQL</span><span class="chip">UML</span><span class="chip">Analytics</span></div>
+            <div class="proj-cta" data-ar="عرض التفاصيل والصور ←" data-en="View details &amp; images →">عرض التفاصيل والصور ←</div>
+          </div>
+        </article>
+        <article class="proj-card" data-open="modal-aura" role="button" tabindex="0">
+          <div class="proj-cover "><img src="images/auragtm_01_solution_overview.jpg" alt="" loading="lazy" /><span class="badge">04</span></div>
+          <div class="proj-body">
+            <div class="proj-cat" data-ar="ذكاء اصطناعي وكيلي" data-en="Agentic AI">ذكاء اصطناعي وكيلي</div>
+            <h3 class="proj-name" data-ar="AuraGTM — وكيل استراتيجيات الدخول إلى السوق" data-en="AuraGTM — GTM Strategy Agent">AuraGTM — وكيل استراتيجيات الدخول إلى السوق</h3>
+            <div class="proj-meta" data-ar="SDA × WeCloudData • 2026" data-en="SDA × WeCloudData • 2026">SDA × WeCloudData • 2026</div>
+            <p class="proj-desc" data-ar="منصة تحوّل معرفة الشركة إلى استراتيجية GTM عبر RAG وبحث هجين ووكيلين (استراتيجي ومراجع)." data-en="A platform that turns company knowledge into a GTM strategy using RAG, hybrid retrieval and a strategist + critic agent pair.">منصة تحوّل معرفة الشركة إلى استراتيجية GTM عبر RAG وبحث هجين ووكيلين (استراتيجي ومراجع).</p>
+            <div class="tech-row"><span class="chip accent">LangChain</span><span class="chip accent">GPT-4o</span><span class="chip">RAG</span><span class="chip">FastAPI</span></div>
+            <div class="proj-cta" data-ar="عرض التفاصيل والصور ←" data-en="View details &amp; images →">عرض التفاصيل والصور ←</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="proj-modal" id="modal-powerbi" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="proj-dialog">
+        <button class="proj-close" type="button" aria-label="Close">✕</button>
+
+      <div class="block-head">
+        <div>
+          <div class="block-title-wrap">
+            <h2>Procurement Governance Command Center</h2>
+          </div>
+          <p class="sub-lead"
+             data-ar="مشروع Power BI من 14 صفحة — اضغط على أي صفحة لفتحها بالحجم الكامل والتنقل بالأسهم."
+             data-en="14-page Power BI report — click any page to inspect it fullscreen and navigate with arrows.">
+            مشروع Power BI من 14 صفحة — اضغط على أي صفحة لفتحها بالحجم الكامل والتنقل بالأسهم.
+          </p>
+        </div>
+      </div>
+
+      <div class="aura-facts">
+        <div class="aura-fact"><b data-ar="نوع المشروع" data-en="Project type">نوع المشروع</b><span data-ar="مشروع شخصي نفّذته بنفسي من الصفر: اعتمدت على مجموعة بيانات مشتريات من Kaggle (777 أمر شراء) وعدّلتها بنفسي بتنظيفها وتحويل الأسعار إلى الريال السعودي وإضافة حقول مشتقة ومفترضة (الإدارة ومستوى الاعتماد وأيام الموافقة ومؤشر المخاطر وحالة SLA)." data-en="A self-initiated personal project built end to end by me: I started from a procurement dataset on Kaggle (777 purchase orders) and modified it myself by cleaning it, converting prices to SAR and adding derived and assumed fields (department, approval tier, approval days, risk flag, SLA status).">مشروع شخصي نفّذته بنفسي من الصفر: اعتمدت على مجموعة بيانات مشتريات من Kaggle (777 أمر شراء) وعدّلتها بنفسي بتنظيفها وتحويل الأسعار إلى الريال السعودي وإضافة حقول مشتقة ومفترضة (الإدارة ومستوى الاعتماد وأيام الموافقة ومؤشر المخاطر وحالة SLA).</span></div>
+        <div class="aura-fact"><b data-ar="أبرز النتائج" data-en="Key findings">أبرز النتائج</b><span data-ar="262 أمراً عالي المخاطر (33.72%)، و238 أمراً تجاوز مهلة الموافقة (30.63%)، و137 أمراً غير ملتزم، مع تركّز المخاطر في موردَين." data-en="262 high-risk POs (33.72%), 238 SLA breaches (30.63%) and 137 non-compliant POs, with risk concentrated in two suppliers.">262 أمراً عالي المخاطر (33.72%)، و238 أمراً تجاوز مهلة الموافقة (30.63%)، و137 أمراً غير ملتزم، مع تركّز المخاطر في موردَين.</span></div>
+        <div class="aura-fact"><b data-ar="المخرجات" data-en="Deliverables">المخرجات</b><span data-ar="6 لوحات تحليل، و5 صفحات تحليل أعمال (السياق، النتائج والتوصيات، العملية الحالية والمستهدفة، الحوكمة وRACI، تتبع المتطلبات)، و3 صفحات تحليل نظم، ومطابقة 12 من 12 فحصاً بين المصدر واللوحة." data-en="6 dashboards, 5 business-analysis pages (context, findings &amp; recommendations, as-is vs to-be, governance &amp; RACI, requirements traceability), 3 system-analysis pages, and 12 of 12 source-to-dashboard checks reconciled.">6 لوحات تحليل، و5 صفحات تحليل أعمال (السياق، النتائج والتوصيات، العملية الحالية والمستهدفة، الحوكمة وRACI، تتبع المتطلبات)، و3 صفحات تحليل نظم، ومطابقة 12 من 12 فحصاً بين المصدر واللوحة.</span></div>
+      </div>
+      <div class="tech-row" style="margin-bottom:18px;"><span class="chip accent">Power BI</span><span class="chip accent">DAX</span><span class="chip accent">Python (pandas)</span><span class="chip">Business Analysis</span><span class="chip">System Analysis</span></div>
+      <div class="filter-bar" id="pbiFilters">
+        <button class="filter-btn active" type="button" data-filter="all" data-ar="الكل (14)" data-en="All (14)">الكل (14)</button>
+        <button class="filter-btn" type="button" data-filter="bi" data-ar="لوحات التحليل (1–6)" data-en="Dashboards (1–6)">لوحات التحليل (1–6)</button>
+        <button class="filter-btn" type="button" data-filter="ba" data-ar="تحليل الأعمال (7–11)" data-en="Business Analysis (7–11)">تحليل الأعمال (7–11)</button>
+        <button class="filter-btn" type="button" data-filter="sa" data-ar="تحليل النظم (12–14)" data-en="System Analysis (12–14)">تحليل النظم (12–14)</button>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </div>
+    <div class="proj-modal" id="modal-aramco" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="proj-dialog">
+        <button class="proj-close" type="button" aria-label="Close">✕</button>
+
+      <div class="block-head">
+        <div>
+          <div class="block-title-wrap">
+            <h2 data-ar="مشروع التدريب التعاوني في أرامكو السعودية (EXPEC ARC — GTD، 2022)" data-en="Saudi Aramco Co-op Project (EXPEC ARC — GTD, 2022)">مشروع التدريب التعاوني في أرامكو السعودية (EXPEC ARC — GTD، 2022)</h2>
+          </div>
+          <p class="sub-lead"
+             data-ar="تطبيق Oil Interpreter لتحليل عينات مختبر الجيوكيمياء GCMS باستخدام Python (pandas وSciPy وmatplotlib وPySide)."
+             data-en="Oil Interpreter desktop app for GCMS geochemistry lab analysis in Python (pandas, SciPy, matplotlib, PySide).">
+            تطبيق Oil Interpreter لتحليل عينات مختبر الجيوكيمياء GCMS باستخدام Python (pandas وSciPy وmatplotlib وPySide).
+          </p>
+        </div>
+      </div>
+
+      <div class="aura-facts">
+        <div class="aura-fact"><b data-ar="السياق" data-en="Context">السياق</b><span data-ar="تدريب تعاوني في أرامكو السعودية (EXPEC ARC — قسم تقنيات الجيولوجيا) من 20 يونيو إلى 25 أغسطس 2022، بالتعاون مع وحدة الجيوكيمياء." data-en="Co-op at Saudi Aramco (EXPEC ARC — Geology Technology Division), 20 Jun – 25 Aug 2022, in collaboration with the Geochemistry Unit.">تدريب تعاوني في أرامكو السعودية (EXPEC ARC — قسم تقنيات الجيولوجيا) من 20 يونيو إلى 25 أغسطس 2022، بالتعاون مع وحدة الجيوكيمياء.</span></div>
+        <div class="aura-fact"><b data-ar="ما بنيته" data-en="What I built">ما بنيته</b><span data-ar="تطبيق سطح مكتب بـ Python يقرأ تقارير GCMS ويحسب 22 نسبة ويرسمها بمخططات رادارية، ويحلل التشابه بين العينات بـ SciPy، بواجهة PySide من 3 تبويبات." data-en="A Python desktop app that loads GCMS reports, computes 22 ratios, plots radar charts, and runs sample similarity analysis with SciPy, in a 3-tab PySide GUI.">تطبيق سطح مكتب بـ Python يقرأ تقارير GCMS ويحسب 22 نسبة ويرسمها بمخططات رادارية، ويحلل التشابه بين العينات بـ SciPy، بواجهة PySide من 3 تبويبات.</span></div>
+        <div class="aura-fact"><b data-ar="النتيجة" data-en="Outcome">النتيجة</b><span data-ar="قُدّم العمل لقسم الجيوكيمياء، وحصلت على شهادتي تقدير من وحدة الجيوكيمياء ومن مدير المركز." data-en="The work was presented to the Geochemistry team, earning certificates of appreciation from the Geochemistry Unit and the center manager.">قُدّم العمل لقسم الجيوكيمياء، وحصلت على شهادتي تقدير من وحدة الجيوكيمياء ومن مدير المركز.</span></div>
+      </div>
+      <div class="tech-row" style="margin-bottom:18px;"><span class="chip accent">Python</span><span class="chip accent">pandas</span><span class="chip accent">SciPy</span><span class="chip accent">matplotlib</span><span class="chip">PySide</span><span class="chip">Git</span></div>
+      <div class="filter-bar" id="aramcoFilters">
+        <button class="filter-btn active" type="button" data-afilter="all" data-ar="الكل (3)" data-en="All (3)">الكل (3)</button>
+        <button class="filter-btn" type="button" data-afilter="gui" data-ar="الرسوم البيانية (1)" data-en="Data Visualization (1)">الرسوم البيانية (1)</button>
+        <button class="filter-btn" type="button" data-afilter="model" data-ar="تحليل النظم UML / ER (2)" data-en="UML &amp; ER Models (2)">تحليل النظم UML / ER (2)</button>
+      </div>
+      <div id="aramcoGrid" class="gallery-grid"></div>
+      </div>
+    </div>
+    <div class="proj-modal" id="modal-grad" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="proj-dialog">
+        <button class="proj-close" type="button" aria-label="Close">✕</button>
+
+      <div class="block-head">
+        <div>
+          <div class="block-title-wrap">
+            <h2 data-ar="مشروع التخرج: نظام رصد وتتبع الإبل (جامعة الملك فيصل، يونيو 2023)" data-en="Graduation Project: Camel Detection &amp; Monitoring System (KFU, June 2023)">مشروع التخرج: نظام رصد وتتبع الإبل (جامعة الملك فيصل، يونيو 2023)</h2>
+          </div>
+          <p class="sub-lead"
+             data-ar="الأشكال المختارة التي تثبت مهارات تحليل النظم وقواعد البيانات MySQL وتحليل حركة الإبل بـ Python."
+             data-en="Curated thesis figures highlighting UML systems analysis, MySQL schema design, and Python GPS analytics.">
+            الأشكال المختارة التي تثبت مهارات تحليل النظم وقواعد البيانات MySQL وتحليل حركة الإبل بـ Python.
+          </p>
+        </div>
+      </div>
+
+      <div class="aura-facts">
+        <div class="aura-fact"><b data-ar="السياق" data-en="Context">السياق</b><span data-ar="مشروع تخرج في جامعة الملك فيصل (يونيو 2023): نظام لرصد وتتبع الإبل يحلل بيانات المواقع وينبّه عند الاقتراب من الشارع." data-en="Graduation project at King Faisal University (June 2023): a camel monitoring system that analyzes location data and raises a danger alert near the street.">مشروع تخرج في جامعة الملك فيصل (يونيو 2023): نظام لرصد وتتبع الإبل يحلل بيانات المواقع وينبّه عند الاقتراب من الشارع.</span></div>
+        <div class="aura-fact"><b data-ar="الجانب التقني" data-en="Technical side">الجانب التقني</b><span data-ar="قاعدة بيانات MySQL (الإبل، المسافات، المواقع، الشوارع، المستخدمون) ومعالجة بـ Python لحساب المسافة والسرعة والاتجاه." data-en="A MySQL database (camels, distances, locations, streets, users) and Python processing for distance, speed and direction.">قاعدة بيانات MySQL (الإبل، المسافات، المواقع، الشوارع، المستخدمون) ومعالجة بـ Python لحساب المسافة والسرعة والاتجاه.</span></div>
+        <div class="aura-fact"><b data-ar="المخرجات" data-en="Outputs">المخرجات</b><span data-ar="موقع ويب يعرض المسافة المقطوعة والتراكمية والسرعة والمواقع واتجاه الحركة، مع مخططات UML لحالات الاستخدام والنشاط." data-en="A website showing distance travelled, cumulative distance, speed, locations and direction, plus UML use-case and activity diagrams.">موقع ويب يعرض المسافة المقطوعة والتراكمية والسرعة والمواقع واتجاه الحركة، مع مخططات UML لحالات الاستخدام والنشاط.</span></div>
+      </div>
+      <div class="tech-row" style="margin-bottom:18px;"><span class="chip accent">Python</span><span class="chip accent">MySQL</span><span class="chip accent">UML</span><span class="chip">Data Analytics</span><span class="chip">Web Dashboard</span></div>
+      <div class="filter-bar" id="gradFilters">
+        <button class="filter-btn active" type="button" data-gfilter="all" data-ar="الكل (9)" data-en="All (9)">الكل (9)</button>
+        <button class="filter-btn" type="button" data-gfilter="analytics" data-ar="تحليل البيانات بـ Python (4)" data-en="Python Analytics (4)">تحليل البيانات بـ Python (4)</button>
+        <button class="filter-btn" type="button" data-gfilter="db" data-ar="قواعد البيانات وETL (3)" data-en="MySQL &amp; ETL (3)">قواعد البيانات وETL (3)</button>
+        <button class="filter-btn" type="button" data-gfilter="uml" data-ar="تحليل النظم UML (2)" data-en="UML Systems Analysis (2)">تحليل النظم UML (2)</button>
+      </div>
+      <div id="gradGrid" class="gallery-grid"></div>
+      </div>
+    </div>
+    <div class="proj-modal" id="modal-aura" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="proj-dialog">
+        <button class="proj-close" type="button" aria-label="Close">✕</button>
+
+      <div class="block-head">
+        <div>
+          <div class="block-title-wrap">
+            <h2 data-ar="مشروع AuraGTM: وكيل ذكاء اصطناعي لاستراتيجيات الدخول إلى السوق (SDA × WeCloudData، 2026)" data-en="AuraGTM: Agentic AI Go-To-Market Strategy Agent (SDA × WeCloudData, 2026)">مشروع AuraGTM: وكيل ذكاء اصطناعي لاستراتيجيات الدخول إلى السوق (SDA × WeCloudData، 2026)</h2>
+          </div>
+          <p class="sub-lead"
+             data-ar="مشروع ختامي في معسكر Agentic AI: منصة تحوّل معرفة الشركة إلى استراتيجية GTM جاهزة للتنفيذ عبر RAG بحث هجين ووكيلين (استراتيجي ومراجع)."
+             data-en="Capstone of the Agentic AI Bootcamp: a platform that turns company knowledge into a launch-ready GTM strategy using RAG, hybrid retrieval and a two-agent (strategist + critic) workflow.">
+            مشروع ختامي في معسكر Agentic AI: منصة تحوّل معرفة الشركة إلى استراتيجية GTM جاهزة للتنفيذ عبر RAG بحث هجين ووكيلين (استراتيجي ومراجع).
+          </p>
+        </div>
+      </div>
+
+      <div class="aura-facts">
+        <div class="aura-fact"><b data-ar="دوري في الفريق" data-en="My role">دوري في الفريق</b><span data-ar="مهندسة بيانات ومعرفة: بناء قاعدة المعرفة (7 مجالات، أكثر من 32 مستنداً)، ومسار استيعاب PDF/DOCX، ووسم البيانات الوصفية، وتصميم قاعدة معرفة العميل، ومعالجة بيانات HubSpot." data-en="Data / Knowledge Engineer: curated the knowledge base (7 domains, 32+ documents), built the PDF/DOCX ingestion pipeline, metadata tagging, client KB design and HubSpot dataset processing.">مهندسة بيانات ومعرفة: بناء قاعدة المعرفة (7 مجالات، أكثر من 32 مستنداً)، ومسار استيعاب PDF/DOCX، ووسم البيانات الوصفية، وتصميم قاعدة معرفة العميل، ومعالجة بيانات HubSpot.</span></div>
+        <div class="aura-fact"><b data-ar="المخرجات" data-en="What it generates">المخرجات</b><span data-ar="استراتيجية من 10 أقسام، وتحليل الفجوات التنافسية، ومقارنة 3 اتجاهات، ومحاكاة What-If، وخطة 30/60/90، ودرجة تطابق العلامة، وتصدير PDF." data-en="A 10-section strategy, competitive gap analysis, 3-direction comparison, What-If simulation, 30/60/90 plan, brand match score and PDF export.">استراتيجية من 10 أقسام، وتحليل الفجوات التنافسية، ومقارنة 3 اتجاهات، ومحاكاة What-If، وخطة 30/60/90، ودرجة تطابق العلامة، وتصدير PDF.</span></div>
+        <div class="aura-fact"><b data-ar="الاختبار" data-en="Testing">الاختبار</b><span data-ar="اجتازت مجموعة التقييم 14 حالة اختبار من 14 (المصادقة والاسترجاع وأدوات الاستراتيجية)." data-en="The evaluation suite passed 14 of 14 test cases (authentication, retrieval and strategy tools).">اجتازت مجموعة التقييم 14 حالة اختبار من 14 (المصادقة والاسترجاع وأدوات الاستراتيجية).</span></div>
+      </div>
+      <div class="tech-row" style="margin-bottom:18px;">
+        <span class="chip accent">LangChain</span><span class="chip accent">FastAPI</span><span class="chip accent">GPT-4o</span>
+        <span class="chip">RAG</span><span class="chip">Hybrid Search (MMR + BM25)</span><span class="chip">Vector DB</span><span class="chip">PostgreSQL</span><span class="chip">Multi-Agent</span>
+      </div>
+
+      <div class="aura-video">
+        <video controls preload="metadata" poster="images/auragtm_demo_poster.jpg">
+          <source src="images/auragtm_demo.mp4" type="video/mp4" />
+        </video>
+        <div class="cap" data-ar="فيديو العرض التوضيحي للمنصة (دقيقتان تقريباً)" data-en="Platform demo video (about 2 minutes)">فيديو العرض التوضيحي للمنصة (دقيقتان تقريباً)</div>
+      </div>
+
+      <div class="filter-bar" id="auraFilters">
+        <button class="filter-btn active" type="button" data-vfilter="all" data-ar="الكل (9)" data-en="All (9)">الكل (9)</button>
+        <button class="filter-btn" type="button" data-vfilter="agent" data-ar="الوكلاء وRAG (4)" data-en="Agents &amp; RAG (4)">الوكلاء وRAG (4)</button>
+        <button class="filter-btn" type="button" data-vfilter="product" data-ar="المنتج والأدوات (4)" data-en="Product &amp; Tools (4)">المنتج والأدوات (4)</button>
+        <button class="filter-btn" type="button" data-vfilter="arch" data-ar="المعمارية (1)" data-en="Architecture (1)">المعمارية (1)</button>
+      </div>
+      <div id="auraGrid" class="gallery-grid"></div>
+      </div>
+    </div>
+
+    <!-- 5. Experience Timeline -->
+    <section id="experience">
+      <div class="block-head">
+        <div class="block-title-wrap">
+          <span class="block-icon">02</span>
+          <h2 data-ar="الخبرات العملية" data-en="Professional Experience">الخبرات العملية</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="tl-card">
+          <span class="tl-dot"></span>
+          <div class="card-top">
+            <h3 data-ar="شركة الخليج للتدريب والتعليم" data-en="Al Khaleej Training and Education">شركة الخليج للتدريب والتعليم</h3>
+            <span class="date-pill" data-ar="يونيو 2026 – ديسمبر 2026" data-en="Jun 2026 – Dec 2026">يونيو 2026 – ديسمبر 2026</span>
+          </div>
+          <div class="role-sub"
+               data-ar="محللة بيانات وأعمال (متدربة تمهير • المسمى الرسمي: أخصائية استمرارية أعمال متدربة)"
+               data-en="Data &amp; Business Analyst (Tamheer Trainee • Official title: Business Continuity Specialist Trainee)">
+            محللة بيانات وأعمال (متدربة تمهير • المسمى الرسمي: أخصائية استمرارية أعمال متدربة)
+          </div>
+          <ul class="clean">
+            <li data-ar="تحليل بيانات التسجيل والمبيعات من نظام الكاشير في Excel لتحديد الدورات الأعلى طلباً وأفضل ممثلي المبيعات أداءً."
+                data-en="Analyzed cashier-system enrollment and sales data in Excel to spotlight top-demand courses and highest-performing sales reps.">
+              تحليل بيانات التسجيل والمبيعات من نظام الكاشير في Excel لتحديد الدورات الأعلى طلباً وأفضل ممثلي المبيعات أداءً.
+            </li>
+            <li data-ar="تحليل نتائج التقييمات لجمعية مجتمعية (توجيه الطالبات لتخصصات الدبلوم) ومدرسة ثانوية (تحديد مستوى اللغة الإنجليزية) وعرضها برسوم بيانية واضحة."
+                data-en="Evaluated assessment scores for a community association (diploma track matching) and secondary school (English placement) with visual executive summaries.">
+              تحليل نتائج التقييمات لجمعية مجتمعية (توجيه الطالبات لتخصصات الدبلوم) ومدرسة ثانوية (تحديد مستوى اللغة الإنجليزية) وعرضها برسوم بيانية واضحة.
+            </li>
+            <li data-ar="إعداد مؤشرات الأداء للتقارير الشهرية ودعم فريق التحصيل والمحاسبة، وحفظ سجلات نظام TVTC وأرشفة النماذج الموقعة رقمياً."
+                data-en="Built monthly KPI reports, supported collections and accounting, maintained TVTC student records, and digitized signed archives.">
+              إعداد مؤشرات الأداء للتقارير الشهرية ودعم فريق التحصيل والمحاسبة، وحفظ سجلات نظام TVTC وأرشفة النماذج الموقعة رقمياً.
+            </li>
+            <li data-ar="معالجة بلاغات قسائم الاختبارات (Power BI وCBP) عبر توثيق المشكلات والتنسيق المباشر مع الدعم الفني للمزود."
+                data-en="Resolved exam-voucher incidents (Power BI, CBP) by documenting root issues and coordinating with vendor support.">
+              معالجة بلاغات قسائم الاختبارات (Power BI وCBP) عبر توثيق المشكلات والتنسيق المباشر مع الدعم الفني للمزود.
+            </li>
+          </ul>
+        </article>
+
+        <article class="tl-card">
+          <span class="tl-dot"></span>
+          <div class="card-top">
+            <h3 data-ar="أرامكو السعودية — الظهران (EXPEC ARC — GTD)" data-en="Saudi Aramco — Dhahran, KSA (EXPEC ARC — GTD)">أرامكو السعودية — الظهران (EXPEC ARC — GTD)</h3>
+            <span class="date-pill" data-ar="يونيو 2022 – أغسطس 2022" data-en="Jun 2022 – Aug 2022">يونيو 2022 – أغسطس 2022</span>
+          </div>
+          <div class="role-sub" data-ar="برنامج التدريب الجامعي — قسم تقنية الجيولوجيا" data-en="University Internship Program — Geology Technology Division">برنامج التدريب الجامعي — قسم تقنية الجيولوجيا</div>
+          <ul class="clean">
+            <li data-ar="تنظيف وتحليل تقارير مختبر الجيوكيمياء GCMS الخام باستخدام Python (pandas وPydantic) والتحقق من أداة التحميل على نحو 170 ملف عينة."
+                data-en="Parsed and cleaned raw GCMS geochemistry lab reports in Python (pandas, Pydantic), validating the loader across ~170 sample files.">
+              تنظيف وتحليل تقارير مختبر الجيوكيمياء GCMS الخام باستخدام Python (pandas وPydantic) والتحقق من أداة التحميل على نحو 170 ملف عينة.
+            </li>
+            <li data-ar="تطبيق 22 معادلة نسب من صيغ Excel المعتمدة، وبناء مخططات رادارية (matplotlib)، وتشغيل تحليل التشابه الإقليدي (SciPy) لترتيب أقرب العينات."
+                data-en="Automated 22 lab ratio formulas from Excel, generated radar charts (matplotlib), and ran SciPy Euclidean similarity ranking.">
+              تطبيق 22 معادلة نسب من صيغ Excel المعتمدة، وبناء مخططات رادارية (matplotlib)، وتشغيل تحليل التشابه الإقليدي (SciPy) لترتيب أقرب العينات.
+            </li>
+            <li data-ar="تطوير واجهة Oil Interpreter بثلاث تبويبات (Sample Explorer وData Summary وSimilarity Summary) بـ Python (PySide) مع التصدير إلى CSV وشهادات شكر وتقدير من وحدة الجيوكيمياء وإدارة EXPEC ARC."
+                data-en="Delivered the 3-tab Oil Interpreter PySide GUI (Sample Explorer, Data Summary, Similarity Summary) with CSV export, earning appreciation certificates from the Geochemistry Unit and EXPEC ARC management.">
+              تطوير واجهة Oil Interpreter بثلاث تبويبات (Sample Explorer وData Summary وSimilarity Summary) بـ Python (PySide) مع التصدير إلى CSV وشهادات شكر وتقدير من وحدة الجيوكيمياء وإدارة EXPEC ARC.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="block-head">
+        <div class="block-title-wrap">
+          <span class="block-icon">03</span>
+          <h2 data-ar="التعليم" data-en="Education">التعليم</h2>
+        </div>
+      </div>
+      <article class="glass-card">
+        <div class="card-top">
+          <h3 data-ar="جامعة الملك فيصل" data-en="King Faisal University">جامعة الملك فيصل</h3>
+          <span class="date-pill" data-ar="2023" data-en="2023">2023</span>
+        </div>
+        <div class="role-sub" data-ar="بكالوريوس علوم الحاسب • ممتاز مع مرتبة الشرف" data-en="B.Sc. in Computer Science • Honors">بكالوريوس علوم الحاسب • ممتاز مع مرتبة الشرف</div>
+        <div class="tech-row" style="margin:10px 0 12px;">
+          <span class="chip accent" data-ar="المعدل التراكمي: 4.71 / 5" data-en="GPA: 4.71 / 5">المعدل التراكمي: 4.71 / 5</span>
+        </div>
+        <ul class="clean">
+          <li data-ar="مشروع التخرج: نظام رصد وتتبع الإبل (يونيو 2023)." data-en="Graduation project: Camel Detection &amp; Monitoring System (June 2023).">مشروع التخرج: نظام رصد وتتبع الإبل (يونيو 2023).</li>
+          <li data-ar="التدريب التعاوني في أرامكو السعودية (EXPEC ARC — قسم تقنيات الجيولوجيا)، من 20 يونيو إلى 25 أغسطس 2022." data-en="Co-op training at Saudi Aramco (EXPEC ARC — Geology Technology Division), 20 Jun – 25 Aug 2022.">التدريب التعاوني في أرامكو السعودية (EXPEC ARC — قسم تقنيات الجيولوجيا)، من 20 يونيو إلى 25 أغسطس 2022.</li>
+        </ul>
+        <div class="cta-row" style="margin-top:12px;">
+          <button class="btn" type="button" data-open="modal-grad" data-ar="عرض مشروع التخرج" data-en="View graduation project">عرض مشروع التخرج</button>
+          <button class="btn" type="button" data-open="modal-aramco" data-ar="عرض مشروع أرامكو" data-en="View Aramco project">عرض مشروع أرامكو</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. Bootcamps -->
+    <section id="projects">
+      <div class="block-head">
+        <div class="block-title-wrap">
+          <span class="block-icon">04</span>
+          <h2 data-ar="المعسكرات التدريبية" data-en="Selected Bootcamps">المعسكرات التدريبية</h2>
+        </div>
+      </div>
+      <div class="bento-2">
+        <article class="glass-card">
+          <div class="card-top">
+            <h3 data-ar="AuraGTM — منصة ذكاء اصطناعي وكيلي" data-en="AuraGTM — Agentic AI Platform">AuraGTM — منصة ذكاء اصطناعي وكيلي</h3>
+            <span class="date-pill" data-ar="مايو – يونيو 2026" data-en="May – Jun 2026">مايو – يونيو 2026</span>
+          </div>
+          <div class="role-sub">SDA × WeCloudData</div>
+          <p style="color:#cbd5e1;font-size:0.91rem;"
+             data-ar="مشاركة في تطوير منصة متكاملة تدعم البحث الهجين وتدفقات العمل متعددة الوكلاء عبر GPT-4o."
+             data-en="Co-developed a full-stack AI platform combining hybrid search with multi-agent GPT-4o workflows.">
+            مشاركة في تطوير منصة متكاملة تدعم البحث الهجين وتدفقات العمل متعددة الوكلاء عبر GPT-4o.
+          </p>
+          <div class="tech-row">
+            <span class="chip accent">FastAPI</span>
+            <span class="chip accent">LangChain</span>
+            <span class="chip">GPT-4o</span>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-top">
+            <h3 data-ar="معسكر تصميم تجربة وواجهة المستخدم UX/UI" data-en="UX/UI Design Bootcamp">معسكر تصميم تجربة وواجهة المستخدم UX/UI</h3>
+            <span class="date-pill" data-ar="فبراير – مايو 2024" data-en="Feb – May 2024">فبراير – مايو 2024</span>
+          </div>
+          <div class="role-sub">SDA × Ironhack</div>
+          <p style="color:#cbd5e1;font-size:0.91rem;"
+             data-ar="تصميم واجهات ونماذج أولية تفاعلية وتحليل نتائج اختبارات قابلية الاستخدام لتحسين سهولة الوصول."
+             data-en="Designed interactive user-centered prototypes and analyzed usability-testing feedback to improve accessibility.">
+            تصميم واجهات ونماذج أولية تفاعلية وتحليل نتائج اختبارات قابلية الاستخدام لتحسين سهولة الوصول.
+          </p>
+          <div class="tech-row">
+            <span class="chip accent">Figma</span>
+            <span class="chip">Usability Testing</span>
+            <span class="chip">Accessibility</span>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-top">
+            <h3 data-ar="معسكرات تعلم الآلة والنماذج التنبؤية" data-en="Machine Learning Bootcamps">معسكرات تعلم الآلة والنماذج التنبؤية</h3>
+            <span class="date-pill" data-ar="سبتمبر – ديسمبر 2023" data-en="Sep – Dec 2023">سبتمبر – ديسمبر 2023</span>
+          </div>
+          <div class="role-sub">SDA × Clarusway • SDAIA</div>
+          <p style="color:#cbd5e1;font-size:0.91rem;"
+             data-ar="بناء نماذج تعلم آلة بإشراف وبدون إشراف لتطبيقات الانحدار والتصنيف والتجميع والشبكات العصبية."
+             data-en="Built supervised and unsupervised predictive models across regression, classification, clustering, and neural networks.">
+            بناء نماذج تعلم آلة بإشراف وبدون إشراف لتطبيقات الانحدار والتصنيف والتجميع والشبكات العصبية.
+          </p>
+          <div class="tech-row">
+            <span class="chip accent">scikit-learn</span>
+            <span class="chip">pandas</span>
+            <span class="chip">TensorFlow</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Certifications & Core Toolkit -->
+    <section id="credentials">
+      <div class="block-head">
+        <div class="block-title-wrap">
+          <span class="block-icon">05</span>
+          <h2 data-ar="الشهادات المعتمدة ومجموعة الأدوات" data-en="Certifications &amp; Core Toolkit">الشهادات المعتمدة ومجموعة الأدوات</h2>
+        </div>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-issuer">MICROSOFT</div>
+          <div class="cert-name">Power BI Data Analyst Associate</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-issuer">MICROSOFT</div>
+          <div class="cert-name">Azure AI Fundamentals (AI-900)</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-issuer">IIBA</div>
+          <div class="cert-name">Entry Certificate in Business Analysis (ECBA)</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-issuer">INTERNATIONAL BOARD FOR TRAINING</div>
+          <div class="cert-name">Word Processing &amp; Data Entry</div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:16px;">
+        <div class="tech-row" style="margin-top:0;">
+          <span class="chip accent">Power BI</span>
+          <span class="chip accent">Excel</span>
+          <span class="chip accent">Python (pandas, SciPy, matplotlib, Pydantic)</span>
+          <span class="chip accent">SQL &amp; Database Management</span>
+          <span class="chip">PySide / QtDesigner</span>
+          <span class="chip">Data Cleaning &amp; Feature Engineering</span>
+          <span class="chip">Data Visualization</span>
+          <span class="chip">Statistical Analysis</span>
+          <span class="chip">Workflow Automation</span>
+          <span class="chip">scikit-learn &amp; TensorFlow</span>
+          <span class="chip">Business Analysis &amp; Requirements</span>
+          <span class="chip">UML &amp; ER Modeling</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-bar">
+      <span id="lbCaption"></span>
+      <div style="display:flex;gap:8px;">
+        <button id="lbPrev" class="btn" type="button">‹</button>
+        <button id="lbNext" class="btn" type="button">›</button>
+        <button id="lbClose" class="btn btn-primary" type="button">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      نورة العجمي | Noura Alajmi • <a href="mailto:n3liajmi@gmail.com">n3liajmi@gmail.com</a> • <a href="https://linkedin.com/in/noura3li" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    const pages = [
+      { n: "01", cat: "bi", file: "images/01_dashboard_executive_overview.png", arCat: "لوحة Power BI", enCat: "Power BI Dashboard", arTitle: "النظرة التنفيذية", enTitle: "Executive Overview" },
+      { n: "02", cat: "bi", file: "images/02_dashboard_spend_and_savings.png", arCat: "لوحة Power BI", enCat: "Power BI Dashboard", arTitle: "الإنفاق والوفورات", enTitle: "Spend & Savings Analysis" },
+      { n: "03", cat: "bi", file: "images/03_dashboard_supplier_scorecard.png", arCat: "لوحة Power BI", enCat: "Power BI Dashboard", arTitle: "بطاقة أداء الموردين", enTitle: "Supplier Scorecard" },
+      { n: "04", cat: "bi", file: "images/04_dashboard_approval_tiers_sla.png", arCat: "لوحة Power BI", enCat: "Power BI Dashboard", arTitle: "مستويات الاعتماد وSLA", enTitle: "Approval Tiers & SLA" },
+      { n: "05", cat: "bi", file: "images/05_dashboard_risk_and_compliance.png", arCat: "لوحة Power BI", enCat: "Power BI Dashboard", arTitle: "المخاطر والامتثال", enTitle: "Risk & Compliance Monitoring" },
+      { n: "06", cat: "bi", file: "images/06_dashboard_po_details.png", arCat: "لوحة Power BI", enCat: "Power BI Dashboard", arTitle: "تفاصيل أوامر الشراء", enTitle: "Purchase Order Details" },
+      { n: "07", cat: "ba", file: "images/07_ba_context_problem_stakeholders.png", arCat: "تحليل الأعمال", enCat: "Business Analysis", arTitle: "السياق والمشكلة وأصحاب المصلحة", enTitle: "Context, Problem & Stakeholders" },
+      { n: "08", cat: "ba", file: "images/08_ba_findings_rootcause_recommendations.png", arCat: "تحليل الأعمال", enCat: "Business Analysis", arTitle: "النتائج والأسباب الجذرية", enTitle: "Findings & Root Causes" },
+      { n: "09", cat: "ba", file: "images/09_ba_process_as-is_to-be.png", arCat: "تحليل الأعمال", enCat: "Business Analysis", arTitle: "تحول العملية (AS-IS / TO-BE)", enTitle: "Process Transformation (AS-IS vs TO-BE)" },
+      { n: "10", cat: "ba", file: "images/10_ba_governance_framework_raci.png", arCat: "تحليل الأعمال", enCat: "Business Analysis", arTitle: "إطار الحوكمة وRACI", enTitle: "Governance Framework & RACI" },
+      { n: "11", cat: "ba", file: "images/11_ba_requirements_traceability.png", arCat: "تحليل الأعمال", enCat: "Business Analysis", arTitle: "تتبع المتطلبات", enTitle: "Requirements Traceability" },
+      { n: "12", cat: "sa", file: "images/12_sa_architecture_data_flow.png", arCat: "تحليل النظم", enCat: "System Analysis", arTitle: "معمارية البيانات وتدفقها", enTitle: "Architecture & Data Flow" },
+      { n: "13", cat: "sa", file: "images/13_sa_data_model.png", arCat: "تحليل النظم", enCat: "System Analysis", arTitle: "نموذج البيانات", enTitle: "Data Model" },
+      { n: "14", cat: "sa", file: "images/14_sa_measures_validation.png", arCat: "تحليل النظم", enCat: "System Analysis", arTitle: "المقاييس ومطابقة الجودة", enTitle: "Measures & Validation" }
+    ];
+
+    const aramcoFigures = [
+      { n: "A1", cat: "model", file: "images/aramco_01_use_case_diagram.png", arCat: "تحليل النظم UML (صفحة PDF 16)", enCat: "UML Use Case (PDF p.16)", arTitle: "مخطط حالات استخدام Well Data (Figure 1)", enTitle: "Well Data Use Case Diagram (Figure 1)" },
+      { n: "A2", cat: "model", file: "images/aramco_02_er_diagram_and_gui.png", arCat: "نمذجة البيانات ER (صفحة PDF 17)", enCat: "ER Diagram & Prototype (PDF p.17)", arTitle: "مخطط ER وواجهة WellData (Figures 2–3)", enTitle: "ER Diagram & WellData GUI (Figures 2–3)" },
+      { n: "A3", cat: "gui", file: "images/aramco_03_radar_sample_plot.png", arCat: "تصور البيانات matplotlib (صفحة PDF 25)", enCat: "matplotlib Radar Plot (PDF p.25)", arTitle: "مقارنة العينات بمخطط راداري (Figure 6)", enTitle: "Multi-Sample Radar Plot (Figure 6)" }
+    ];
+
+    const auraFigures = [
+      { n: "V1", cat: "product", file: "images/auragtm_01_solution_overview.jpg", arCat: "نظرة عامة", enCat: "Solution Overview", arTitle: "AuraGTM: من المعرفة المبعثرة إلى استراتيجية منظمة", enTitle: "AuraGTM: From Scattered Knowledge to Structured GTM" },
+      { n: "V2", cat: "product", file: "images/auragtm_02_inputs_outputs.jpg", arCat: "المدخلات والمخرجات", enCat: "Inputs & Outputs", arTitle: "مدخلات المنتج ومخرجات الاستراتيجية", enTitle: "Strategy Inputs & Generated Outputs" },
+      { n: "V3", cat: "agent", file: "images/auragtm_03_rag_pipeline.jpg", arCat: "مسار RAG", enCat: "RAG Pipeline", arTitle: "استراتيجية مبنية على الاسترجاع (8 مراحل)", enTitle: "Grounded Strategy Through Retrieval (8 Stages)" },
+      { n: "V4", cat: "agent", file: "images/auragtm_04_hybrid_retrieval.jpg", arCat: "الاسترجاع الهجين", enCat: "Hybrid Retrieval", arTitle: "بحث دلالي وBM25 وMMR وتوجيه حسب الموضوع", enTitle: "Semantic + BM25 + MMR + Topic Routing" },
+      { n: "V5", cat: "agent", file: "images/auragtm_05_two_agent_workflow.jpg", arCat: "تدفق الوكلاء", enCat: "2-Agent Workflow", arTitle: "وكيل يكتب ووكيل يراجع ويحسّن", enTitle: "Strategist Agent + Critic & QA Reviewer" },
+      { n: "V6", cat: "agent", file: "images/auragtm_06_project_history_memory.jpg", arCat: "الذاكرة", enCat: "Project History & Memory", arTitle: "سجل المشاريع وذاكرة سير العمل طويلة المدى", enTitle: "PostgreSQL Project History & Long-Term Memory" },
+      { n: "V7", cat: "product", file: "images/auragtm_07_strategy_tools.jpg", arCat: "أدوات الاستراتيجية", enCat: "Strategy Intelligence Tools", arTitle: "مساحة عمل GTM: مقارنة A/B/C وWhat-If وخطة 30/60/90", enTitle: "GTM Workspace: A/B/C, What-If, 30/60/90 & Brand Match" },
+      { n: "V8", cat: "arch", file: "images/auragtm_08_technical_architecture.jpg", arCat: "المعمارية التقنية", enCat: "Technical Architecture", arTitle: "الواجهة وFastAPI وRAG وChromaDB وPostgreSQL والذاكرة والتصدير", enTitle: "Frontend, FastAPI, RAG, ChromaDB, PostgreSQL, Memory & Export" },
+      { n: "V9", cat: "product", file: "images/auragtm_09_demo_scenario.jpg", arCat: "سيناريو العرض", enCat: "Demo Scenario", arTitle: "سيناريو BeamData: من رفع الملفات إلى تصدير PDF", enTitle: "BeamData Demo: From Client Upload to PDF Export" }
+    ];
+
+    const gradFigures = [
+      { n: "G1", cat: "uml", file: "images/grad_01_use_case_diagram.png", arCat: "تحليل النظم UML (صفحة PDF 39)", enCat: "UML Systems Analysis (PDF p.39)", arTitle: "مخطط حالات الاستخدام (Figure 6.1)", enTitle: "Use Case Diagram (Figure 6.1)" },
+      { n: "G2", cat: "uml", file: "images/grad_02_owner_activity_diagram.png", arCat: "تحليل النظم UML (صفحة PDF 40)", enCat: "UML Systems Analysis (PDF p.40)", arTitle: "مخطط نشاط مالك الإبل (Figure 6.2)", enTitle: "Owner Activity Diagram (Figure 6.2)" },
+      { n: "G3", cat: "db", file: "images/grad_03_mysql_schema_tables.png", arCat: "قواعد البيانات MySQL (صفحة PDF 75)", enCat: "MySQL Database (PDF p.75)", arTitle: "جداول قاعدة البيانات (Figures 8.16–8.18)", enTitle: "MySQL Schema Tables (Figures 8.16–8.18)" },
+      { n: "G4", cat: "db", file: "images/grad_04_analysis_view_schema.png", arCat: "قواعد البيانات وETL (صفحة PDF 77)", enCat: "MySQL & ETL (PDF p.77)", arTitle: "هيكل جدول التحليل analysis_tbl (Figure 8.21)", enTitle: "Analysis View Schema (Figure 8.21)" },
+      { n: "G5", cat: "db", file: "images/grad_05_python_street_distance_etl.png", arCat: "معالجة Python وSQL (صفحة PDF 79)", enCat: "Python & SQL ETL (PDF p.79)", arTitle: "حساب المسافة عن الطريق ورصد الخطر (Figure 8.25)", enTitle: "Street Distance & Danger Flagging (Figure 8.25)" },
+      { n: "G6", cat: "analytics", file: "images/grad_06_distance_and_cumulative.png", arCat: "تحليل الحركة (صفحة PDF 81)", enCat: "Movement Analytics (PDF p.81)", arTitle: "المسافة المقطوعة والتراكمية (Figures 8.28–8.29)", enTitle: "Distance & Cumulative Distance (Figures 8.28–8.29)" },
+      { n: "G7", cat: "analytics", file: "images/grad_07_speed_and_coordinates.png", arCat: "تحليل الحركة (صفحة PDF 82)", enCat: "Movement Analytics (PDF p.82)", arTitle: "السرعة والمواقع الجغرافية (Figures 8.30–8.31)", enTitle: "Speed & Coordinates Scatter (Figures 8.30–8.31)" },
+      { n: "G8", cat: "analytics", file: "images/grad_08_location_frequency_bars.png", arCat: "تحليل Python (صفحة PDF 83)", enCat: "Python Charts (PDF p.83)", arTitle: "تكرار التواجد في المواقع (Figures 8.32–8.33)", enTitle: "Location Frequency Bar Charts (Figures 8.32–8.33)" },
+      { n: "G9", cat: "analytics", file: "images/grad_09_path_and_direction.png", arCat: "تحليل Python (صفحة PDF 84)", enCat: "Python Charts (PDF p.84)", arTitle: "تقرير المسار واتجاه الحركة (Figures 8.34–8.35)", enTitle: "Path Report & Direction Headed (Figures 8.34–8.35)" }
+    ];
+
+    let lang = "ar";
+    let pbiFilter = "all";
+    let aramcoFilter = "all";
+    let auraFilter = "all";
+    let gradFilter = "all";
+    let activeItems = pages;
+    let currentIdx = 0;
+
+    const pbiGrid = document.getElementById("galleryGrid");
+    const aramcoGrid = document.getElementById("aramcoGrid");
+    const auraGrid = document.getElementById("auraGrid");
+    const gradGrid = document.getElementById("gradGrid");
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+
+    function buildCard(item, idx, list) {
+      const title = lang === "ar" ? item.arTitle : item.enTitle;
+      const cat = lang === "ar" ? item.arCat : item.enCat;
+      const card = document.createElement("article");
+      card.className = "page-card";
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <span class="badge">${item.n}</span>
+          <img src="${item.file}" alt="${title}" loading="lazy" />
+          <div class="thumb-fallback">${item.file}</div>
+          <span class="zoom-chip">⤢</span>
+        </div>
+        <div class="page-body">
+          <div class="page-cat">${cat}</div>
+          <div class="page-title">${title}</div>
+        </div>
+      `;
+      const img = card.querySelector("img");
+      img.onerror = () => card.querySelector(".thumb-wrap").classList.add("missing");
+      card.onclick = () => openLightbox(list, idx);
+      return card;
+    }
+
+    function renderPbiGallery() {
+      const list = pbiFilter === "all" ? pages : pages.filter(p => p.cat === pbiFilter);
+      pbiGrid.innerHTML = "";
+      list.forEach((p, idx) => pbiGrid.appendChild(buildCard(p, idx, list)));
+    }
+
+    function renderAuraGallery() {
+      const list = auraFilter === "all" ? auraFigures : auraFigures.filter(a => a.cat === auraFilter);
+      auraGrid.innerHTML = "";
+      list.forEach((a, idx) => auraGrid.appendChild(buildCard(a, idx, list)));
+    }
+
+    function renderAramcoGallery() {
+      const list = aramcoFilter === "all" ? aramcoFigures : aramcoFigures.filter(a => a.cat === aramcoFilter);
+      aramcoGrid.innerHTML = "";
+      list.forEach((a, idx) => aramcoGrid.appendChild(buildCard(a, idx, list)));
+    }
+
+    function renderGradGallery() {
+      const list = gradFilter === "all" ? gradFigures : gradFigures.filter(g => g.cat === gradFilter);
+      gradGrid.innerHTML = "";
+      list.forEach((g, idx) => gradGrid.appendChild(buildCard(g, idx, list)));
+    }
+
+    function openLightbox(list, idx) {
+      activeItems = list;
+      currentIdx = (idx + activeItems.length) % activeItems.length;
+      const item = activeItems[currentIdx];
+      const title = lang === "ar" ? item.arTitle : item.enTitle;
+      lbImg.src = item.file;
+      lbImg.alt = title;
+      lbCaption.textContent = `${item.n} — ${title}`;
+      lb.classList.add("open");
+    }
+
+    document.getElementById("lbPrev").onclick = () => openLightbox(activeItems, currentIdx - 1);
+    document.getElementById("lbNext").onclick = () => openLightbox(activeItems, currentIdx + 1);
+    document.getElementById("lbClose").onclick = () => lb.classList.remove("open");
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") { lb.classList.remove("open"); e.stopImmediatePropagation(); }
+      if (e.key === "ArrowLeft") openLightbox(activeItems, currentIdx + (lang === "ar" ? 1 : -1));
+      if (e.key === "ArrowRight") openLightbox(activeItems, currentIdx + (lang === "ar" ? -1 : 1));
+    });
+
+    document.querySelectorAll("#pbiFilters .filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#pbiFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        pbiFilter = btn.dataset.filter;
+        renderPbiGallery();
+      };
+    });
+
+    document.querySelectorAll("#auraFilters .filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#auraFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        auraFilter = btn.dataset.vfilter;
+        renderAuraGallery();
+      };
+    });
+
+    document.querySelectorAll("#aramcoFilters .filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#aramcoFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        aramcoFilter = btn.dataset.afilter;
+        renderAramcoGallery();
+      };
+    });
+
+    document.querySelectorAll("#gradFilters .filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#gradFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        gradFilter = btn.dataset.gfilter;
+        renderGradGallery();
+      };
+    });
+
+    document.getElementById("langToggle").onclick = () => {
+      lang = lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "ar" ? "English" : "العربية";
+      document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+        el.textContent = el.dataset[lang];
+      });
+      renderPbiGallery();
+      renderAramcoGallery();
+      renderAuraGallery();
+      renderGradGallery();
+    };
+
+    function openProject(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open"); m.scrollTop = 0;
+    }
+    function closeProjects() {
+      document.querySelectorAll(".proj-modal.open").forEach(m => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); });
+      document.body.classList.remove("modal-open");
+    }
+    document.querySelectorAll("[data-open]").forEach(el => {
+      el.addEventListener("click", () => openProject(el.dataset.open));
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(el.dataset.open); } });
+    });
+    document.querySelectorAll(".proj-close").forEach(b => b.addEventListener("click", closeProjects));
+    document.querySelectorAll(".proj-modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeProjects(); }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeProjects(); });
+
+    renderPbiGallery();
+    renderAramcoGallery();
+    renderAuraGallery();
+    renderGradGallery();
+  </script>
+</body>
+</html>
